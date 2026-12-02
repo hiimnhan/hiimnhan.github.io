@@ -76,7 +76,7 @@ Author names
 ## Customise
 
 - **Left sidebar links:** `options.links` under `./plugins/site-nav` in `quartz.config.yaml`.
-- **Footer links:** `options.links` under `@quartz-community/footer` in `quartz.config.yaml`.
+- **Footer links:** `options.links` under `@quartz-community/footer` in `quartz.config.yaml` (empty now; the sidebar has them).
 - **Styles** (sidenotes, callouts, fonts, photo): `quartz/styles/custom.scss`.
 - **Theme:** `@quartz-themes/core` in `quartz.config.yaml` (currently Tokyo Night, dark).
 

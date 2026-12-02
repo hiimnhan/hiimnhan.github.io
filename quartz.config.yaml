@@ -225,9 +225,7 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
-      links:
-        GitHub: https://github.com/hiimnhan
-        LinkedIn: https://linkedin.com/in/nhanncv
+      links: {}
     layout:
       position: footer
       priority: 50

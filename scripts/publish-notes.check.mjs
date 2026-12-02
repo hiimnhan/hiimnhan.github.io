@@ -1,5 +1,5 @@
 import assert from "node:assert"
-import { isPublished, embeds, kebab, withPermalink, describeChange } from "./publish-notes.mjs"
+import { isPublished, embeds, kebab, withPermalink, describeChange, stripPrivate } from "./publish-notes.mjs"
 assert.equal(isPublished("---\ntags: [a]\npublish: true\n---\nx"), true)
 assert.equal(isPublished("---\npublish: false\n---\n"), false)
 assert.equal(isPublished("no frontmatter\npublish: true"), false)
@@ -20,3 +20,11 @@ assert.equal(
 )
 assert.equal(describeChange("---\npublish: true\n---\nx", "---\npublish: \"true\"\n---\nx"), "properties changed")
 console.log("ok4")
+{
+  const r = stripPrivate("a\n<!-- private -->\nsecret ![[img.png]]\n<!-- /private -->\nb\n> [!private] Draft\n> hidden\n> more\nc\n<!--private-->tail")
+  assert.equal(r.src, "a\n\nb\nc\n")
+  assert.equal(r.removed, 3)
+  assert.deepEqual(embeds(r.src), [])
+  assert.deepEqual(stripPrivate("> [!note] Keep\n> yes").src, "> [!note] Keep\n> yes")
+}
+console.log("ok5")

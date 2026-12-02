@@ -30,6 +30,24 @@ export function embeds(src) {
   return [...out].filter((e) => path.extname(e) && path.extname(e) !== ".md")
 }
 
+// Remove private parts before anything is copied into the (public) repo:
+//   <!-- private --> ... <!-- /private -->   (markers are invisible in Obsidian; unclosed = to end of note)
+//   > [!private] ... callouts (the whole callout)
+// Returns { src, removed } where removed counts the sections taken out.
+export function stripPrivate(src) {
+  let removed = 0
+  src = src.replace(/<!--\s*private\s*-->[\s\S]*?(?:<!--\s*\/private\s*-->|$)/gi, () => (removed++, ""))
+  const out = []
+  let inCallout = false
+  for (const line of src.split("\n")) {
+    if (/^>\s*\[!private\][+-]?/i.test(line)) { inCallout = true; removed++; continue }
+    if (inCallout && /^>/.test(line)) continue
+    inCallout = false
+    out.push(line)
+  }
+  return { src: out.join("\n"), removed }
+}
+
 // "Mechanisms of (mis)allocating Credit.md" -> "mechanisms-of-mis-allocating-credit"
 export function kebab(name) {
   return name
@@ -124,10 +142,13 @@ function main() {
 
   const seen = new Map() // name -> { from, out, url, highlight }
   const missing = []
+  const privateParts = []
   let assets = 0
   for (const f of files.filter((f) => f.endsWith(".md"))) {
-    const src = fs.readFileSync(f, "utf8")
-    if (!isPublished(src)) continue
+    const raw = fs.readFileSync(f, "utf8")
+    if (!isPublished(raw)) continue
+    const { src, removed: hidden } = stripPrivate(raw)
+    if (hidden) privateParts.push(`${path.basename(f, ".md")}: ${hidden} section(s)`)
     const name = path.basename(f)
     if (name === "index.md") throw new Error(`Rename ${f}: "index.md" is reserved for the notes landing page`)
     if (seen.has(name)) throw new Error(`Two published notes named "${name}":\n  ${seen.get(name).from}\n  ${f}`)
@@ -165,6 +186,7 @@ function main() {
   section("~ Changed", updated, (n) => `${title(n)}: ${describeChange(before.get(n), seen.get(n).out)}`)
   section("- Removed", removed, title)
   section("! Missing embeds (not copied)", missing, (m) => m)
+  section("# Private sections left out", privateParts, (m) => m)
   if (!added.length && !updated.length && !removed.length) console.log("Nothing to publish: matches what is live.\n")
 
   const highlighted = [...seen].filter(([, v]) => v.highlight).map(([n]) => title(n))

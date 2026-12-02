@@ -38,6 +38,47 @@ export function quoteMath(src) {
   return out.join("\n")
 }
 
+// A sidenote in a callout title ("> [!def] Title<span class=sidenote>…</span>") would sit
+// inside the title's flex row. Keep the number in the title, move the note itself to the
+// next line of the callout so it can float into the margin.
+export function calloutTitleNotes(src) {
+  return src.replace(
+    /^((?:>[ \t]*)+)(\[![^\]]+\][+-]?.*?)((?:<span class="(?:sidenote|marginnote)[^"]*">.*?<\/span>)+)(.*)$/gm,
+    (_, prefix, head, spans, tail) => `${prefix}${head}${tail}\n${prefix.trimEnd()} ${spans}`,
+  )
+}
+
+// Equations: like Obsidian, only $$ blocks with \label{...} get a number, in order.
+// \label{x} -> \tag{n} plus an anchor; $\ref{x}$ / $\eqref{x}$ -> a "(n)" link to it.
+const eqId = (label) => "eq-" + label.replace(/[^\w-]+/g, "-")
+export function numberEquations(src) {
+  const nums = new Map()
+  src = src.replace(/\$\$([\s\S]*?)\$\$/g, (block, inner) => {
+    const labels = [...inner.matchAll(/\\label\{([^}]*)\}/g)].map((m) => m[1])
+    if (!labels.length) return block
+    const n = nums.size + 1
+    for (const l of labels) if (!nums.has(l)) nums.set(l, n)
+    const body = inner
+      .replace(/\r?\n[ \t>]*\\label\{[^}]*\}[ \t]*(?=\r?\n)/g, "") // label alone on a line: drop the line
+      .replace(/\\label\{[^}]*\}/g, "")
+    // \htmlId gives the anchor (needs KaTeX trust); \tag prints the number at the right.
+    const tagged = body.replace(/(\s*(?:>[ \t]*)*)$/, ` \\tag{${n}}$1`)
+    return `$$\\htmlId{${eqId(labels[0])}}{}${tagged}$$`
+  })
+  const ref = (label) => (nums.has(label) ? [nums.get(label), eqId(label)] : null)
+  // whole inline math that is just a reference -> markdown link
+  src = src.replace(/\$\s*\\(?:eq)?ref\{([^}]*)\}\s*\$/g, (m, l) => {
+    const r = ref(l)
+    return r ? `[(${r[0]})](#${r[1]})` : m
+  })
+  // references inside bigger formulas -> KaTeX link
+  src = src.replace(/\\(?:eq)?ref\{([^}]*)\}/g, (m, l) => {
+    const r = ref(l)
+    return r ? `\\href{#${r[1]}}{(${r[0]})}` : m
+  })
+  return src
+}
+
 // Floats in different blocks (a <li> vs a <p>) can overlap; push later ones down.
 const layoutScript = `
 function snLayout() {
@@ -69,11 +110,9 @@ export const Sidenotes = () => ({
   },
   textTransform(_ctx, src) {
     if (src.includes("$$")) src = quoteMath(src)
-    // KaTeX has no \\label; Obsidian ignores it, so drop it.
-    // Drop whole line when it holds only the label: a blank line would end the $$ block.
-    src = src.replace(/^[ \t>]*\\label\{[^}]*\}[ \t]*\r?\n/gm, "").replace(/\\label\{[^}]*\}/g, "")
+    src = numberEquations(src)
     return src.includes('class="sidenote') || src.includes('class="marginnote')
-      ? collapse(src)
+      ? calloutTitleNotes(collapse(src))
       : src
   },
 })

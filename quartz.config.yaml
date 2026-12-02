@@ -98,6 +98,9 @@ plugins:
     enabled: true
     options:
       renderEngine: katex
+      katexOptions:
+        # lets equation numbering add \htmlId anchors and \href links (notes are our own content)
+        trust: true
     order: 80
   - source: "@quartz-community/citations"
     enabled: false

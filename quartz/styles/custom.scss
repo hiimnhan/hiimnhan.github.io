@@ -11,7 +11,7 @@
 }
 
 article {
-  counter-reset: sidenote equation;
+  counter-reset: sidenote;
 }
 
 .sidenote-ref {
@@ -68,21 +68,24 @@ article {
   }
 }
 
-// ── Equation numbers, like Obsidian's equation-ordinal ─────────
-article .katex-display {
-  position: relative;
-  counter-increment: equation;
-  &::after {
-    content: "(" counter(equation) ")";
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gray);
-  }
-  > .katex {
-    padding-right: 3rem;
-  }
+// ── Equations ───────────────────────────────────────────────────
+// Numbers come from \tag (plugins/sidenotes numbers only \label'd equations).
+.katex .tag { color: var(--gray); }
+.katex-display .enclosing { scroll-margin-top: 4rem; } // \htmlId anchor target
+
+// Callouts clip overflow (for folding); let open ones show sidenotes in the margin.
+.callout:not(.is-collapsed),
+.callout:not(.is-collapsed) > .callout-content {
+  overflow: visible;
+}
+.callout .sidenote:not(.left),
+.callout .marginnote:not(.left) {
+  // the callout is padded 1rem inside the text column
+  margin-right: calc(-1 * (var(--sn-width) + var(--sn-gap)) - 1rem);
+}
+@media (max-width: 1200px) {
+  .callout .sidenote:not(.left),
+  .callout .marginnote:not(.left) { margin: 0.5rem 0 0.5rem 1rem; }
 }
 
 // Monospace everywhere, like the vault. The Tokyo Night theme maps

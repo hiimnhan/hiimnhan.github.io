@@ -30,7 +30,7 @@ Only notes you mark are published. The vault itself never goes into this repo.
    npm run publish-notes
    ```
 
-   This regenerates `content/notes/` from the vault (default `~/personal/brainrot`; override with `VAULT=/path npm run publish-notes`). Embedded images and PDFs come along. Notes you un-mark are removed. It prints what it published.
+   This regenerates `content/notes/` from the vault (default `~/personal/brainrot`; override with `VAULT=/path npm run publish-notes`). Embedded images and PDFs come along. Notes you un-mark are removed. It reports what differs from the live site (the last commit): `+ New` notes with their address, `~ Changed` notes with what changed (text lines, highlight, tags, address), `- Removed` notes, and missing embeds.
 3. Preview, then commit and push:
 
    ```bash

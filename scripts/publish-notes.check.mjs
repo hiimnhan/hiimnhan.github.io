@@ -1,5 +1,5 @@
 import assert from "node:assert"
-import { isPublished, embeds, kebab, withPermalink } from "./publish-notes.mjs"
+import { isPublished, embeds, kebab, withPermalink, describeChange } from "./publish-notes.mjs"
 assert.equal(isPublished("---\ntags: [a]\npublish: true\n---\nx"), true)
 assert.equal(isPublished("---\npublish: false\n---\n"), false)
 assert.equal(isPublished("no frontmatter\npublish: true"), false)
@@ -14,3 +14,9 @@ assert.equal(kebab("Café & Nash Equilibrium.md"), "cafe-nash-equilibrium")
 assert.equal(withPermalink("---\npublish: true\n---\nx", "A B.md"), "---\npermalink: notes/a-b\npublish: true\n---\nx")
 assert.equal(withPermalink("---\npermalink: notes/mine\n---\nx", "A B.md"), "---\npermalink: notes/mine\n---\nx")
 console.log("ok3")
+assert.equal(
+  describeChange("---\ntags:\n  - a\n---\nx\ny\n", "---\nhighlight: true\ntags:\n  - a\n  - b\n---\nx\nz\nw\n"),
+  "text +2/-1 lines; highlight on; tags +b",
+)
+assert.equal(describeChange("---\npublish: true\n---\nx", "---\npublish: \"true\"\n---\nx"), "properties changed")
+console.log("ok4")

@@ -45,6 +45,7 @@ Notes:
 - Each note gets the address `/notes/<note-name-in-kebab-case>` (e.g. `Mechanisms of (mis)allocating Credit` → `/notes/mechanisms-of-mis-allocating-credit`). To choose your own, add `permalink: notes/whatever` to the note.
 - Add `highlight: true` to a published note to list it under "Highlighted notes" on the home page (title plus the start of the note). Change the heading via `options.title` under `./plugins/highlights` in `quartz.config.yaml`.
 - To keep part of a published note off the site, wrap it in `<!-- private -->` … `<!-- /private -->` (the markers are invisible in Obsidian's reading view; a missing closing marker hides everything to the end), or put it in a `> [!private]` callout. It is removed before copying, so it never reaches this repo.
+- Citations: write `[1]` (or `[1, 3]`) in the text and a `## References` heading with lines `[1] Author, "Title", ...` below it. Each `[n]` links to its entry.
 - Links to notes you haven't published show as plain text.
 - Side-Notes sidenotes, math, and the Callout Studio callouts (lemma, proof, proposition, theorem, definition) render as in Obsidian.
 

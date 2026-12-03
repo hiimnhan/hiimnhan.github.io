@@ -204,3 +204,9 @@ a.internal.tag-link {
   padding: 0.1rem 0.55rem;
   &:hover { background-color: rgba(122, 162, 247, 0.26) !important; }
 }
+
+// Table of contents: more room between entries
+ul.toc-content.overflow > li:not(.overflow-end) {
+  margin: 0.55rem 0;
+  line-height: 1.4;
+}

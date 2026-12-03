@@ -48,6 +48,29 @@ export function stripPrivate(src) {
   return { src: out.join("\n"), removed }
 }
 
+// Manual citations: "[1]" / "[1, 3]" in the text link to the "[1] ..." line under a
+// "References" (or "Bibliography") heading. Each entry gets its own paragraph and anchor.
+export function linkReferences(src) {
+  const h = src.match(/^(#{1,6})[ \t]+(?:references|bibliography)[ \t]*$/im)
+  if (!h) return { src, linked: 0 }
+  const head = src.slice(0, h.index), tail = src.slice(h.index)
+  const nums = new Set()
+  const refs = tail.replace(/^\[(\d+)\][ \t]+(.*)$/gm, (_, n, rest) => {
+    nums.add(n)
+    return `\n<span id="ref-${n}" class="ref-anchor"></span>[${n}] ${rest}\n`
+  }).replace(/\n{3,}/g, "\n\n")
+  let linked = 0
+  // leave math, code and wikilinks alone
+  const body = head.split(/(```[\s\S]*?```|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|`[^`\n]*`|\[\[[^\]]*\]\])/).map((part, i) =>
+    i % 2 ? part : part.replace(/(?<![\[!\]\\])\[(\d+(?:\s*[,–-]\s*\d+)*)\](?![\](:])/g, (m, inner) => {
+      if (!inner.match(/\d+/g).every((n) => nums.has(n))) return m
+      linked++
+      return "[" + inner.replace(/\d+/g, (n) => `<a class="citation" href="#ref-${n}">${n}</a>`) + "]"
+    }),
+  ).join("")
+  return { src: body + refs, linked }
+}
+
 // "Mechanisms of (mis)allocating Credit.md" -> "mechanisms-of-mis-allocating-credit"
 export function kebab(name) {
   return name
@@ -147,7 +170,8 @@ function main() {
   for (const f of files.filter((f) => f.endsWith(".md"))) {
     const raw = fs.readFileSync(f, "utf8")
     if (!isPublished(raw)) continue
-    const { src, removed: hidden } = stripPrivate(raw)
+    const { src: pub, removed: hidden } = stripPrivate(raw)
+    const { src } = linkReferences(pub)
     if (hidden) privateParts.push(`${path.basename(f, ".md")}: ${hidden} section(s)`)
     const name = path.basename(f)
     if (name === "index.md") throw new Error(`Rename ${f}: "index.md" is reserved for the notes landing page`)

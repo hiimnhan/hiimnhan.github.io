@@ -28,3 +28,12 @@ console.log("ok4")
   assert.deepEqual(stripPrivate("> [!note] Keep\n> yes").src, "> [!note] Keep\n> yes")
 }
 console.log("ok5")
+{
+  const { linkReferences } = await import("./publish-notes.mjs")
+  const r = linkReferences("A [1] and [2, 3] but $x[1]$ `a[1]` [[1]] ![1] [9] [1](u)\n<span class=\"sidenote\">see [3]</span>\n\n## References\n[1] P. Kitcher, _Div_.\n[2] B.\n[3] C, doi: [10.1/x](https://doi.org/10.1/x).\n")
+  assert.equal(r.linked, 3)
+  assert.ok(r.src.startsWith('A [<a class="citation" href="#ref-1">1</a>] and [<a class="citation" href="#ref-2">2</a>, <a class="citation" href="#ref-3">3</a>] but $x[1]$ `a[1]` [[1]] ![1] [9] [1](u)\n<span class="sidenote">see [<a class="citation" href="#ref-3">3</a>]</span>'))
+  assert.match(r.src, /## References\n\n<span id="ref-1" class="ref-anchor"><\/span>\[1\] P\. Kitcher, _Div_\.\n\n<span id="ref-2"/)
+  assert.equal(linkReferences("no list [1]").src, "no list [1]")
+}
+console.log("ok6")

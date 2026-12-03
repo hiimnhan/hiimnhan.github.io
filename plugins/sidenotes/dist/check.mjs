@@ -34,3 +34,12 @@ assert.equal(
   '>[!definition] Groves<sup class="sidenote-ref"></sup>\n> <span class="sidenote">Ref</span>\n> body',
 )
 console.log("ok-eq")
+{
+  const { cleanTocText } = await import("./index.js")
+  assert.equal(
+    cleanTocText('...To the society<sup class="sidenote-ref"></sup><span class="sidenote">I define [<a class="citation" href="#ref-10">10</a>].</span>'),
+    "...To the society",
+  )
+  assert.equal(cleanTocText("Plain heading"), "Plain heading")
+  console.log("ok-toc")
+}

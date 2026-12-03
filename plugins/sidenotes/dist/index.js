@@ -103,10 +103,25 @@ new ResizeObserver(() => {
 document.addEventListener("nav", snLayout)
 `
 
+// The table of contents uses a heading's raw text, so a sidenote in a heading showed up
+// as HTML there. Drop sidenotes and any leftover tags from TOC entries.
+export function cleanTocText(text) {
+  return text
+    .replace(/<span class="(?:sidenote|marginnote)[^"]*">[\s\S]*?<\/span>/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
 export const Sidenotes = () => ({
   name: "Sidenotes",
   externalResources() {
     return { js: [{ loadTime: "afterDOMReady", contentType: "inline", script: layoutScript }] }
+  },
+  htmlPlugins() {
+    return [() => (_tree, file) => {
+      for (const e of file.data.toc ?? []) e.text = cleanTocText(e.text)
+    }]
   },
   textTransform(_ctx, src) {
     if (src.includes("$$")) src = quoteMath(src)

@@ -8,6 +8,7 @@ tags:
   - resource-allocation
   - cooperative
   - autonomous-research
+  - philosophy-of-science
 publish: "true"
 highlight: "true"
 ---

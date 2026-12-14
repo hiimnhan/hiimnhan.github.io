@@ -210,3 +210,8 @@ ul.toc-content.overflow > li:not(.overflow-end) {
   margin: 0.55rem 0;
   line-height: 1.4;
 }
+
+// Page date is the note's last edit (publish-notes writes `modified`)
+.content-meta time::before {
+  content: "Updated ";
+}

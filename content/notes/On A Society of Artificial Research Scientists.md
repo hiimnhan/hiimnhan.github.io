@@ -1,4 +1,5 @@
 ---
+modified: 2026-12-08
 permalink: notes/on-a-society-of-artificial-research-scientists
 created: 2026-10-22T10:19
 updated: 2026-11-15T15:26
@@ -20,12 +21,12 @@ Now, let's say we have scientists each working on single field or single directi
 
 1. **Strategic communication with private payoff**
 Assume 2 researchers are working on the same methods. Each one's findings are evidence for the other. When researcher B can see researcher A's experiments succeed or fail, he tends to quit early to prevent wasting time or taking disadvantages, the free-rider problem [<a class="citation" href="#ref-2">2</a>]. If they both keep their results private, the other may suspect the experiments were successful and therefore spend time on them.
-
+ ^99a494
 2. **Individual rationality vs. Social Welfare** 
 A rational scientist who only looks at the success rate of a method would choose to follow the stronger method regardless of how many colleagues are actively working on it. Putting 100 scientists into a method doesn't improve the probability of solving the problem [<a class="citation" href="#ref-13">13</a>]. If the method turns out to be a dead-end, they all have been wasting time. If putting a scientist to work on another approach, it would increase the chance of solving the problem. However, that scientist doesn't have any incentive to do that as it is, obviously, likely to be a dead-end. Who would ruin his career for a nonsense thing anyway? 
 
 3. **Reporting bias**
-In a review of records of the U.S. Food and Drug Administration (FDA) for twelve antidepressants, 94% of the trials in the published literature were positive, against 51% in the FDA's own analysis, and the published effect sizes were 32% larger overall [<a class="citation" href="#ref-3">3</a>]. In a set of peer-reviewed social-science experiments, strong results were 60 percentage points more likely to be written up than null results [<a class="citation" href="#ref-4">4</a>]. Selection also acts inside a study. Comparing trial protocols with their publications, 40–62% of trials had at least one primary outcome changed, introduced or omitted, and statistically significant outcomes were more likely to be fully reported [<a class="citation" href="#ref-5">5</a>]. This is publication bias and reporting bias<span class="sidenote">![[Pasted image 20261203011439.png]] [Survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias)</span>, the file drawer problem of Rosenthal [<a class="citation" href="#ref-6">6</a>]. Small studies, flexible analyses and competing interests already make many published findings likely to be false [<a class="citation" href="#ref-7">7</a>], and incentives that reward publication can select for weak methods without anyone cheating deliberately [<a class="citation" href="#ref-8">8</a>]. Authors respond to the credit they receive, and a literature that credits positive, attention-getting results teaches them to report only those.
+In a review of records of the U.S. Food and Drug Administration (FDA) for twelve antidepressants, 94% of the trials in the published literature were positive, against 51% in the FDA's own analysis, and the published effect sizes were 32% larger overall [<a class="citation" href="#ref-3">3</a>]. In a set of peer-reviewed social-science experiments, strong results were 60 percentage points more likely to be written up than null results [<a class="citation" href="#ref-4">4</a>]. Selection also acts inside a study. Comparing trial protocols with their publications, 40–62% of trials had at least one primary outcome changed, introduced or omitted, and statistically significant outcomes were more likely to be fully reported [<a class="citation" href="#ref-5">5</a>]. This is publication bias and reporting bias<span class="sidenote">![[Pasted image 20261203011439.png]] [Survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias)</span>, the file drawer problem of Rosenthal [<a class="citation" href="#ref-6">6</a>]. Small studies, flexible analyses and competing interests already make many published findings likely to be false [<a class="citation" href="#ref-7">7</a>], and incentives that reward publication can select for weak methods without anyone cheating deliberately [<a class="citation" href="#ref-8">8</a>]. Authors respond to the credit they receive, and a literature that credits positive, attention-getting results teaches them to report only those. ^a00cf8
 
 ## ...To the society of artificial research scientists<span class="sidenote">I define an artificial research scientist as an AI agent who has capabilities to conduct open-ended scientific research. One example is [<a class="citation" href="#ref-10">10</a>].</span>
 
@@ -71,4 +72,6 @@ The ultimate goal is to maximize the knowledge gathered for the community. To do
 <span id="ref-12" class="ref-anchor"></span>[12] Apollo Research, “More Capable Models Are Better at In-Context Scheming,” _Apolloresearch.ai_. https://www.apolloresearch.ai/science/more-capable-models-are-better-at-in-context-scheming.
 
 <span id="ref-13" class="ref-anchor"></span>[13] Jon Kleinberg and Sigal Oren. 2011. Mechanisms for (mis)allocating scientific credit. In Proceedings of the forty-third annual ACM symposium on Theory of computing (STOC '11). Association for Computing Machinery, New York, NY, USA, 529–538. https://doi.org/10.1145/1993636.1993707
+
+^c1629e
 

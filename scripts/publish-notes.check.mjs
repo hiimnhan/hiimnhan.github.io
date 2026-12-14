@@ -37,3 +37,11 @@ console.log("ok5")
   assert.equal(linkReferences("no list [1]").src, "no list [1]")
 }
 console.log("ok6")
+{
+  const { withModified } = await import("./publish-notes.mjs")
+  const d = new Date("2026-12-04T15:00:00Z")
+  assert.equal(withModified("---\npublish: true\n---\nx", d), "---\nmodified: 2026-12-04\npublish: true\n---\nx")
+  assert.equal(withModified("---\nmodified: 2025-01-01\n---\nx", d), "---\nmodified: 2025-01-01\n---\nx")
+  assert.equal(withModified("x", d), "---\nmodified: 2026-12-04\n---\nx")
+}
+console.log("ok7")

@@ -1,4 +1,5 @@
 ---
+modified: 2026-12-14
 permalink: notes/vcg-mechanism
 tags:
   - incentive
@@ -62,12 +63,14 @@ $$
 ### The transfer rule
 
 >[!definition] Definition: Groves mechanisms<span class="sidenote">Groves, T. (1973). Incentives in Teams. _Econometrica_, _41_(4), 617. [https://doi.org/10.2307/1914085](https://doi.org/10.2307/1914085)</span>
-> A direct mechanism is a Groves mechanism if it implements the first best decision rule $q^{*}$ and, for every $i \in I$, transfers of the form
+> A direct mechanism is a Groves mechanism if it implements the efficient decision rule $q^{*}$ and, for every $i \in I$, transfers of the form
 > $$
 > t_i(\theta) = - \left( \sum_{j \neq i}^{N} \theta_j - c \right) q^{*}(\theta) + h_i(\theta_{-i}) \label{eq:grove-mechanism}
 > $$
 > where $h_i(\theta_{-i}) \,:\, \Theta \rightarrow \,\mathbb{R}$ is an arbitrary function that depends only on other agents's reports.
 >
+
+^def-definition-groves-mechanisms-span-class-sidenote-groves-
 
 - Intuition: We want each agent utility equal the total welfare. Set $\ref{eq:utility}$ equal to $\ref{eq:social-welfare}$
 $$
@@ -89,38 +92,50 @@ u_i &= \theta_iq^{*}(\theta_i^\prime, \theta_{-i}) - t_i(\theta_i^\prime, \theta
  &= \left( \sum_j \theta_j - c \right) q^{*}(\theta_i^\prime, \theta_{-i}) - h_i(\theta_{-i}) \\
 \end{aligned} 
 $$
-_Clarke pivotal mechanism_
-A special case of Groves mechanism is the Clarke pivotal mechanism<span class="sidenote">Clarke, E. H. (1971). Multipart Pricing of Public Goods. Public Choice, 11, 17-33.  
-https://doi.org/10.1007/BF01726210</span>
-- In Clarke mechanism, the function $h_i(\cdot)$ is given by
-$$
-$$
+
+
+> [!definition] Definition: Clarke pivotal mechanism<span class="sidenote">Clarke, E. H. (1971). Multipart Pricing of Public Goods. Public Choice, 11, 17-33.  https://doi.org/10.1007/BF01726210</span>
+> In Clarke mechanism, the function $h_i(\cdot)$ is given by
+> $$
+> h_i(\theta_{-i}) = \sum_{j \neq i} v_j(q^{*}(\theta_{-i}), \theta_j) - C(q^{*}(\theta_{-i}))
+> $$
+> With $q^{*}(\theta_{-i}) \in \Theta_{-i}$ is the first best decision rule if there were only $n - 1$ agents $j \neq i$.
+> 
 
 > [!definition] Definition: VCG Mechanism (Groves mechanism with Clarke pivot rule)
-> The efficient rule $q^{*}$ together with
-> $$h_i(\theta_{-i}) = \underset{k \in K}{max} \left[ \sum_{j \neq i} v_j(k, \theta_j) - C(k) \right] $$
-> so that
 > $$
-> t_i(\theta) = \underbrace{h_i(\theta_{-i})}_{\text{ others's welfare without } i} - \underbrace{\left[ \sum_{j \neq i} v_j(q^{*}(\theta), \theta_j) - C(q^{*}(\theta))  \right] }_{\text{ others's welfare with } i } 
+> t_i(\theta) = \underbrace{\left[ \sum_{j \neq i} v_j(q^{*}(\theta_{-i}), \theta_j) - C(q^{*}(\theta_{-i})) \right]}_{\text{ others's welfare without } i} - \underbrace{\left[ \sum_{j \neq i} v_j(q^{*}(\theta), \theta_j) - C(q^{*}(\theta))  \right] }_{\text{ others's welfare with } i }
+> \label{eq:vcg}
 > $$
+
+^def-definition-vcg-mechanism-groves-mechanism-with-clarke-pi
 
 _Interpretation_: Each agent pays the _externality_ she imposes on everyone else.
 - If her presence doesn't change the outcome, the two terms are equal and she pays 0.
 	- She only pays if she is _pivotal_, that is her presence changes the decision.
 
->[!proposition] Proposition: Incentive Compatible
-> In every Groves mechanism, and hence in VCG mechanism, truth telling is dominant strategy.
+>[!proposition] Proposition: Dominant Strategy Incentive Compatible (DSIC)
+> Every Groves mechanism, and hence every VCG mechanism, is dominant strategy incentive compatible
+
+^prop-proposition-dominant-strategy-incentive-compatible-dsic
 
 > [!proof]- Proof
-> Consider agent $i$ has type $\theta_i$ and reports $\theta_i^\prime$, other agents report $\theta_{-i}$. Write $k' = q^{*}(\theta_i', \theta_{-i})$. Then,
+> The proof is by contradiction. Suppose there is a Groves mechanism but not DSIC. Then there are an agent $i$ with type $\theta_{i}$ reporting $\theta_{i}' \neq \theta_{i}$ and other agents's reports $\theta_{-i}$ such that:
 > $$
-> \begin{aligned}
-> u_i &= v_i(k', \theta_i') - h_i(\theta_{-i}) + \sum_{j \neq i} v_j(k', \theta_i') - C(k') \\
-> &= W(k', \theta) - C(k')
-> \end{aligned}
+> v_i(k', \theta_{i}) - t_i(\theta_{i}', \theta_{-i}) > v_i(k^{*}, \theta_{i}) - t_i(\theta_i, \theta_{-i})
 > $$
-> The term $h_i(\theta_{-i})$ does not depend on $i$. The term $W(k', \theta)$ is largest only if $k' = q^{*}(\theta)$, which happens when $\theta_i' = \theta_i$. This holds for every $\theta_{-i}$. 
+> where $k' = q^{*}(\theta_{i}', \theta_{-i})$ and $k^{*} = q^{*}(\theta_i, \theta_{-i})$.
+> Substitute the Groves transfer $\ref{eq:grove-mechanism}$ on both sides:
+> $$
+> v_i(k', \theta_i) + \sum_{j \neq i} v_j(k', \theta_j) > v_i(k^{*}, \theta_i) + \sum_{j \neq i} v_j(k^{*}, \theta_j) \\
+> $$
+> which implies
+> $$
+> \sum_{i=1}^{N} v_i(k', \theta_i) > \sum_{i=1}^{N} v_i(q^{*}, \theta_i)
+> $$
+> This contradicts the definition of $q^{*}$. Hence, a Groves mechanism is DSIC. VCG is a Groves mechanism, therefore it is DSIC.
 > $$\tag*{$\blacksquare$}$$
+
 
 > [!proposition] Proposition: Individual Rationality
 > If $v_i(k, \theta_i) \geq 0$ for all $k$ and $\theta_i$, then VCG is ex post individually rational.
@@ -144,6 +159,7 @@ _Interpretation_: Each agent pays the _externality_ she imposes on everyone else
 > $$
 > Therefore $u_i \geq 0$. $$\tag*{$\blacksquare$}$$
 
+
 > [!proposition] Proposition: No net payments to agents
 > In VCG, $t_i(\theta) >0$ for every $i$ and $\theta$.
 
@@ -161,5 +177,25 @@ _Interpretation_: Each agent pays the _externality_ she imposes on everyone else
 > \underset{k \in K}{max}\; W_i(k, \theta_{-i}) \geq W_i(q^{*}, \theta_{-i})
 > $$
 > Therefore, $t_i(\theta) \geq$ for every $i$ and $\theta$.
+> $$\tag*{$\blacksquare$}$$
+
+
+## Groves mechanisms and Budget Balance
+
+- A _Quasilinear environment_ is a setting where every agent's utility has the form
+$$
+u_i(\theta_i) = v_i(\cdot, \theta_i) - t_i
+$$
+That is: the value she gets from the outcome, minus the money she pays. "Quasi-linear" means linear in one part. Utility is linear in the money transfer $t_i$ while $v_i$ can be any shape.
+
+> [!theorem] Theorem: Green-Laffont Impossibility Theorem<span class="sidenote">J.R. Green and J.J. Laffont. Incentives in Public Decision Making. North-Holland, Amsterdam,  1979</span>
+> In a quasilinear environment with a sufficiently rich (unrestricted) valuation domain, no direct mechanism can simultaneously satisfy allocative efficiency, DSIC, and budget balance. 
+
+> [!proof]- Proof
+> The proof is by contradiction. Suppose in a quasilinear environment with a sufficiently rich valuation domain, there is a direct mechanism which simultaneously satisfies allocative efficiency and DSIC and budget balance. From [[#^prop-proposition-dominant-strategy-incentive-compatible-dsic | Proposition of DSIC]], if this mechanism is both allocative efficiency and DSIC, it must be a Groves mechanism. By the definition of [[#^def-definition-groves-mechanisms-span-class-sidenote-groves- | Groves mechanism]], we have
+> $$
+> t_i(\theta) = h_i(\theta_{-i}) - \left( \sum_{j \neq i}^{N} \theta_j - c  \right) q^{*}(\theta) 
+> $$
+> As $h_i(\theta_{-i})$ does not depend on $i$, there is no choice of $h_i$ to make $\sum_i t_i = 0$ which makes the mechanism budget balanced. It contradicts the fact that the mechanism is budget balanced. Therefore, there is no direct mechanism can simultaneously satisfy allocative efficiency, DSIC, and budget balance.
 > $$\tag*{$\blacksquare$}$$
 

@@ -90,6 +90,15 @@ export function withPermalink(src, name) {
   return fm ? src.replace(/^---\r?\n/, `---\n${line}\n`) : `---\n${line}\n---\n${src}`
 }
 
+// Record when the vault note was last edited (day precision) as `modified`, which Quartz
+// shows as the page date. A `modified:` the note sets itself wins.
+export function withModified(src, date) {
+  const fm = src.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (fm && /^modified:/im.test(fm[1])) return src
+  const line = `modified: ${date.toISOString().slice(0, 10)}`
+  return fm ? src.replace(/^---\r?\n/, `---\n${line}\n`) : `---\n${line}\n---\n${src}`
+}
+
 // Short human summary of how a note changed, e.g. "+12/-3 lines; highlight on; tags +game-theory".
 export function describeChange(oldSrc, newSrc) {
   const split = (s) => {
@@ -118,6 +127,8 @@ export function describeChange(oldSrc, newSrc) {
 
   const plink = (fm) => fm.match(/^permalink:\s*(.+)$/m)?.[1].trim()
   if (plink(a.fm) !== plink(b.fm)) parts.push(`address /${plink(a.fm)} -> /${plink(b.fm)}`)
+  const mod = (fm) => fm.match(/^modified:\s*(.+)$/m)?.[1].trim()
+  if (mod(a.fm) !== mod(b.fm)) parts.push(`updated date ${mod(b.fm) ?? "removed"}`)
 
   return parts.length ? parts.join("; ") : "properties changed"
 }
@@ -176,7 +187,7 @@ function main() {
     const name = path.basename(f)
     if (name === "index.md") throw new Error(`Rename ${f}: "index.md" is reserved for the notes landing page`)
     if (seen.has(name)) throw new Error(`Two published notes named "${name}":\n  ${seen.get(name).from}\n  ${f}`)
-    const out = withPermalink(src, name)
+    const out = withModified(withPermalink(src, name), fs.statSync(f).mtime)
     fs.writeFileSync(path.join(OUT, name), out)
     const fm = out.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ""
     seen.set(name, {
